@@ -51,15 +51,77 @@
     </div>
 
     <div class="used-filters">
-      <span class="filter-chip active">All</span>
-      <span class="filter-chip">City</span>
-      <span class="filter-chip">Mountain</span>
-      <span class="filter-chip">Road</span>
-      <span class="filter-chip">E-bike</span>
+      <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-chip" data-filter="city" aria-pressed="false">City</button>
+      <button type="button" class="filter-chip" data-filter="mountain" aria-pressed="false">Mountain</button>
+      <button type="button" class="filter-chip" data-filter="kid" aria-pressed="false" disabled>Kid</button>
+      <button type="button" class="filter-chip" data-filter="e-bike" aria-pressed="false" disabled>E-bike</button>
     </div>
   </section>
 <section class="used-grid">
-    <article class="used-card">
+    <article class="used-card" data-category="city">
+      <div class="used-gallery" data-gallery="nakamura-city-7">
+        <div class="gallery-track">
+          <img src="img/used_bike/Nakamura/WhatsApp Image 2026-12-24 at 22.15.26.jpeg" alt="Bright red Nakamura City 7 bicycle complete side view" class="gallery-slide active">
+          <img src="img/used_bike/Nakamura/WhatsApp Image 2026-12-24 at 22.15.25.jpeg" alt="Nakamura City 7 bicycle handlebars and frame" class="gallery-slide">
+          <img src="img/used_bike/Nakamura/WhatsApp Image 2026-12-24 at 22.15.25 (1).jpeg" alt="Nakamura City 7 bicycle rear rack and chain guard" class="gallery-slide">
+          <img src="img/used_bike/Nakamura/WhatsApp Image 2026-12-24 at 22.15.25 (2).jpeg" alt="Nakamura City 7 bicycle rear wheel and pedals" class="gallery-slide">
+          <img src="img/used_bike/Nakamura/WhatsApp Image 2026-12-24 at 22.15.25 (3).jpeg" alt="Nakamura City 7 bicycle front tire and brakes" class="gallery-slide">
+          <img src="img/used_bike/Nakamura/WhatsApp Image 2026-12-24 at 22.15.25 (4).jpeg" alt="Nakamura City 7 bicycle front brake close-up" class="gallery-slide">
+          <img src="img/used_bike/Nakamura/WhatsApp Image 2026-12-24 at 22.15.25 (5).jpeg" alt="Nakamura City 7 bicycle Shimano Nexus shifter" class="gallery-slide">
+        </div>
+
+        <button class="gallery-btn prev" aria-label="Previous image">&#10094;</button>
+        <button class="gallery-btn next" aria-label="Next image">&#10095;</button>
+
+        <div class="gallery-dots" aria-label="Image selector">
+          <button class="dot active" data-index="0" aria-label="Show image 1"></button>
+          <button class="dot" data-index="1" aria-label="Show image 2"></button>
+          <button class="dot" data-index="2" aria-label="Show image 3"></button>
+          <button class="dot" data-index="3" aria-label="Show image 4"></button>
+          <button class="dot" data-index="4" aria-label="Show image 5"></button>
+          <button class="dot" data-index="5" aria-label="Show image 6"></button>
+          <button class="dot" data-index="6" aria-label="Show image 7"></button>
+        </div>
+      </div>
+
+      <div class="used-card-body">
+        <div class="used-ad">
+          <h2>🚲 Nakamura City Bicycle | 7-Speed | €145</h2>
+          <p>Bright red Nakamura City 7 bicycle in excellent, nearly new condition. Stored indoors, free from rust, and fully ready to ride. It is suitable for both men and women.</p>
+
+          <h3>🔧 Specifications &amp; Condition:</h3>
+          <ul>
+            <li><strong>Frame:</strong> Low-step city frame for easy mounting and dismounting</li>
+            <li><strong>Wheels:</strong> 28-inch tyres</li>
+            <li><strong>Gears:</strong> Shimano Nexus 7-speed internal hub</li>
+            <li><strong>Brakes:</strong> Front Saccon V-brake and rear coaster brake</li>
+            <li><strong>Tyres:</strong> Excellent tread with minimal wear</li>
+            <li><strong>Condition:</strong> Fully checked, fully serviced, and ready to ride!</li>
+          </ul>
+
+          <h3>🚲 Accessories included:</h3>
+          <ul>
+            <li>✅ Fully enclosed chain guard</li>
+            <li>✅ Front and rear mudguards</li>
+            <li>✅ Rear luggage rack</li>
+            <li>✅ Front light</li>
+            <li>✅ Bell</li>
+            <li>✅ Kickstand</li>
+          </ul>
+
+          <p>Ideal for commuting, school, city rides, and everyday use.</p>
+          <p class="used-ad-price">💰 <strong>Price: €145</strong></p>
+          <p class="used-ad-warranty">🛡️ <strong>2-month warranty (excluding tyres)</strong></p>
+        </div>
+
+        <div class="used-actions">
+          <a href="https://wa.me/358449792330?text=Hi%2C%20I%27m%20interested%20in%20the%20Nakamura%20City%207%20bicycle%20%28%C2%A1145%29." class="used-button" target="_blank" rel="noopener noreferrer">Ask about this bike</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="used-card" data-category="city">
       <div class="used-gallery" data-gallery="insera-56">
         <div class="gallery-track">
           <img src="img/used_bike/INSARA 56cm/WhatsApp Image 2026-12-24 at 21.48.40.jpeg" alt="Insera 56 cm city bicycle rear drivetrain" class="gallery-slide active">
@@ -137,7 +199,7 @@
       </div>
     </article>
 
-    <article class="used-card">
+    <article class="used-card" data-category="mountain">
       <div class="used-gallery" data-gallery="snickers">
         <div class="gallery-track">
           <img src="img/used_bike/Snickers/WhatsApp Image 2026-12-24 at 21.49.29.jpeg" alt="Snickers custom-painted mountain bike front view" class="gallery-slide active">
@@ -209,7 +271,7 @@
       </div>
     </article>
 
-    <article class="used-card">
+    <article class="used-card" data-category="city">
       <div class="used-gallery" data-gallery="insera-28">
         <div class="gallery-track">
           <img src="img/used_bike/Insera 28/WhatsApp Image 2026-12-24 at 21.40.49.jpeg" alt="Grey Insera 28-inch city bicycle, complete side view" class="gallery-slide active">
@@ -277,7 +339,7 @@
       </div>
     </article>
 
-    <article class="used-card">
+    <article class="used-card" data-category="mountain">
       <div class="used-gallery" data-gallery="yosemite-mist">
         <div class="gallery-track">
           <img src="img/used_bike/Yosemite Mist/WhatsApp Image 2026-12-24 at 21.33.50.jpeg" alt="Yosemite Mist mountain bike saddle and frame" class="gallery-slide active">
@@ -341,7 +403,7 @@
       </div>
     </article>
 
-    <article class="used-card">
+    <article class="used-card" data-category="city">
       <div class="used-gallery" data-gallery="nishiki-sonora">
         <div class="gallery-track">
           <img src="img/used_bike/Nishiki Sonora/WhatsApp Image 2026-12-24 at 21.15.33.jpeg" alt="Nishiki Sonora vintage mountain bike, complete side view" class="gallery-slide active">
@@ -407,7 +469,7 @@
       </div>
     </article>
 
-    <article class="used-card">
+    <article class="used-card" data-category="kid">
       <div class="used-gallery" data-gallery="crescent-20">
         <div class="gallery-track">
           <img src="img/used_bike/Crescent_20/WhatsApp Image 2026-12-19 at 11.36.22.jpeg" alt="Blue Crescent 20-inch kids' bike, side view" class="gallery-slide active">
@@ -434,11 +496,11 @@
       <div class="used-card-body">
         <div class="used-ad">
           <h2>🚲 Crescent 20" Kids' Bike | 3-Speed | €100</h2>
-          <p>Practical and comfortable blue Crescent kids' bike, ideal for everyday rides and school commutes.</p>
+          <p>One of the few lightweight aluminum alloy kids' bikes, easy and comfortable to ride for everyday trips and school commutes.</p>
 
           <h3>🔧 Specifications &amp; Condition:</h3>
           <ul>
-            <li><strong>Frame:</strong> 20" kids' bike</li>
+            <li><strong>Frame:</strong> Lightweight aluminum alloy, 20" kids' bike</li>
             <li><strong>Gears:</strong> Shimano Nexus 3-speed internal gear hub</li>
             <li><strong>Brakes:</strong> Coaster brake and front rim/V-brake</li>
             <li><strong>Condition:</strong> Recently serviced and ready to ride!</li>
@@ -472,6 +534,35 @@
   </div>
 
   <script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const usedCards = document.querySelectorAll('.used-card');
+
+    filterChips.forEach((chip) => {
+      const category = chip.dataset.filter;
+      if (category === 'all') return;
+
+      const hasItems = Array.from(usedCards).some((card) => card.dataset.category === category);
+      chip.disabled = !hasItems;
+      chip.setAttribute('aria-disabled', String(!hasItems));
+    });
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const category = chip.dataset.filter;
+
+        filterChips.forEach((item) => {
+          item.classList.remove('active');
+          item.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+
+        usedCards.forEach((card) => {
+          card.hidden = category !== 'all' && card.dataset.category !== category;
+        });
+      });
+    });
+
     const galleries = document.querySelectorAll('.used-gallery');
     const lightbox = document.getElementById('used-bike-lightbox');
     const lightboxImage = lightbox.querySelector('.lightbox-image');
