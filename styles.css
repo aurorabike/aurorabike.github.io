@@ -280,6 +280,11 @@ img {
   opacity: 1;
 }
 
+.gallery-slide.active {
+  cursor: zoom-in;
+  pointer-events: auto;
+}
+
 .gallery-btn {
   position: absolute;
   top: 50%;
@@ -331,6 +336,81 @@ img {
 .dot.active {
   background: #fff;
   box-shadow: 0 0 0 2px rgba(0,0,0,0.2);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  padding: 64px 72px;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.lightbox-close,
+.lightbox-btn {
+  position: absolute;
+  border: none;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.lightbox-close {
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 38px;
+}
+
+.lightbox-btn {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.lightbox-prev {
+  left: 18px;
+}
+
+.lightbox-next {
+  right: 18px;
+}
+
+@media (max-width: 768px) {
+  .lightbox {
+    padding: 54px 16px;
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
 }
 
 .used-card-body {

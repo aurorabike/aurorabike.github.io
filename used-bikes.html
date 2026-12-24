@@ -182,10 +182,63 @@
   </section>
 
 
-  
+  <div class="lightbox" id="used-bike-lightbox" role="dialog" aria-modal="true" aria-label="Bike image viewer" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close large image">&times;</button>
+    <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous image">&#10094;</button>
+    <img class="lightbox-image" src="" alt="">
+    <button class="lightbox-btn lightbox-next" type="button" aria-label="Next image">&#10095;</button>
+  </div>
 
   <script>
     const galleries = document.querySelectorAll('.used-gallery');
+    const lightbox = document.getElementById('used-bike-lightbox');
+    const lightboxImage = lightbox.querySelector('.lightbox-image');
+    const lightboxClose = lightbox.querySelector('.lightbox-close');
+    const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+    const lightboxNext = lightbox.querySelector('.lightbox-next');
+    let lightboxSlides = [];
+    let lightboxIndex = 0;
+    let lightboxGallery = null;
+
+    function showLightboxImage(index) {
+      if (!lightboxSlides.length) return;
+      lightboxIndex = (index + lightboxSlides.length) % lightboxSlides.length;
+      const slide = lightboxSlides[lightboxIndex];
+      lightboxImage.src = slide.src;
+      lightboxImage.alt = slide.alt;
+    }
+
+    function openLightbox(gallery, index) {
+      lightboxSlides = Array.from(gallery.querySelectorAll('.gallery-slide'));
+      lightboxGallery = gallery;
+      lightboxIndex = index;
+      showLightboxImage(lightboxIndex);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (lightboxGallery.stopAutoPlay) lightboxGallery.stopAutoPlay();
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+      if (lightboxGallery && lightboxGallery.startAutoPlay) lightboxGallery.startAutoPlay();
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => showLightboxImage(lightboxIndex - 1));
+    lightboxNext.addEventListener('click', () => showLightboxImage(lightboxIndex + 1));
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') showLightboxImage(lightboxIndex - 1);
+      if (event.key === 'ArrowRight') showLightboxImage(lightboxIndex + 1);
+    });
 
     galleries.forEach((gallery) => {
       const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
@@ -220,6 +273,9 @@
         autoPlayId = setInterval(goNext, 3000);
       }
 
+      gallery.stopAutoPlay = () => clearInterval(autoPlayId);
+      gallery.startAutoPlay = startAutoPlay;
+
       prevBtn.addEventListener('click', () => {
         goPrev();
         startAutoPlay();
@@ -235,6 +291,10 @@
           showSlide(Number(dot.dataset.index));
           startAutoPlay();
         });
+      });
+
+      slides.forEach((slide, index) => {
+        slide.addEventListener('click', () => openLightbox(gallery, index));
       });
 
       gallery.addEventListener('mouseenter', () => clearInterval(autoPlayId));
