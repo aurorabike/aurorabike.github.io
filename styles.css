@@ -406,6 +406,39 @@ img {
   left: 0;
 }
 
+.used-ad h2 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.used-ad h3 {
+  margin: 20px 0 8px;
+  font-size: 1.05rem;
+}
+
+.used-ad p {
+  line-height: 1.6;
+}
+
+.used-ad ul {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 7px;
+  color: #4d4d4d;
+  line-height: 1.45;
+}
+
+.used-ad-price,
+.used-ad-warranty {
+  margin: 16px 0 0;
+}
+
+.used-ad-warranty {
+  margin-top: 10px;
+}
+
 .used-actions {
   margin-top: 20px;
 }
