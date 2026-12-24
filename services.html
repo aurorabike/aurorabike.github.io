@@ -125,18 +125,6 @@
               <td>✓</td>
             </tr>
             <tr>
-              <th scope="row">Brake bleeding service</th>
-              <td>—</td>
-              <td class="featured-column">—</td>
-              <td>✓</td>
-            </tr>
-            <tr>
-              <th scope="row">Bolt torque check</th>
-              <td>—</td>
-              <td class="featured-column">—</td>
-              <td>✓</td>
-            </tr>
-            <tr>
               <th scope="row">Hub lubrication / service</th>
               <td>—</td>
               <td class="featured-column">✓</td>
@@ -172,11 +160,36 @@
               <td class="featured-column">✓ Muc-Off Protect &amp; Shine</td>
               <td>✓ Muc-Off Protect &amp; Shine</td>
             </tr>
+            <tr>
+              <th scope="row">Brake bleeding service</th>
+              <td>—</td>
+              <td class="featured-column">—</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <th scope="row">Bolt torque check</th>
+              <td>—</td>
+              <td class="featured-column">—</td>
+              <td>✓</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
+
+  <script>
+    document.querySelectorAll('.maintenance-table tbody td').forEach((cell) => {
+      const text = cell.textContent.trim();
+
+      if (text.startsWith('✓')) {
+        cell.classList.add('service-included');
+      } else if (text === '—') {
+        cell.classList.add('service-excluded');
+        cell.textContent = '✕';
+      }
+    });
+  </script>
 
 </body>
 </html>

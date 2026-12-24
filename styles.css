@@ -670,6 +670,23 @@ img {
   color: #333;
 }
 
+.maintenance-table td.service-included {
+  color: #167447;
+  font-weight: 700;
+  background: #f1f8f4;
+}
+
+.maintenance-table td.featured-column.service-included {
+  background: #dcecdf;
+  color: #167447;
+}
+
+.maintenance-table td.service-excluded {
+  color: #b42318;
+  font-weight: 700;
+  background: #fff5f4;
+}
+
 @media (max-width: 768px) {
   .maintenance-comparison-inner {
     width: calc(100% - 20px);
