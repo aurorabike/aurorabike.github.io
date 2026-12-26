@@ -75,6 +75,24 @@ img {
   color: #fff;
 }
 
+.site-language-switcher {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: auto;
+}
+
+.site-language-select {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  cursor: pointer;
+}
+
 /* Hero Section */
 .hero {
   text-align: center;
