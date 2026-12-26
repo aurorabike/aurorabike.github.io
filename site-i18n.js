@@ -83,7 +83,7 @@
     "Check all bolts": ["Tarkista kaikki pultit", "检查所有螺栓"],
     "Chain lubrication": ["Ketjun voitelu", "链条润滑"],
     "✓ Regular chain oil": ["✓ Tavallinen ketjuöljy", "✓ 普通链条油"],
-    "✓ Muc-Off Dry Lube": ["✓ Muc-Off 干性润滑油", "✓ Muc-Off 干性润滑油"],
+    "✓ Muc-Off Dry Lube": ["✓ Muc-Off-kuivavoiteluaine", "✓ Muc-Off 干性润滑油"],
     "Tire inflation": ["Renkaiden täyttö", "轮胎充气"],
     "Final safety check & test ride": ["Lopputarkastus ja koeajo", "最终安全检查与试骑"],
     "Pickup and delivery service": ["Nouto- ja toimituspalvelu", "取送服务"],
@@ -586,6 +586,12 @@
     }
   }
 
+  function syncLanguage(language) {
+    const savedLanguage = languageOptions.some(({ value }) => value === language) ? language : "en";
+    select.value = savedLanguage;
+    applyLanguage(savedLanguage);
+  }
+
   const switcher = document.createElement("label");
   switcher.className = "site-language-switcher";
   const select = document.createElement("select");
@@ -624,4 +630,9 @@
 
   select.value = loadLanguage();
   applyLanguage(select.value);
+  window.addEventListener("pageshow", () => syncLanguage(loadLanguage()));
+  window.addEventListener("storage", (event) => {
+    if (event.key !== storageKey && event.key !== null) return;
+    syncLanguage(event.newValue);
+  });
 })();
