@@ -190,7 +190,9 @@ img {
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
+  text-align: center;
 }
 
 .stat-card strong {
@@ -231,6 +233,30 @@ img {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+}
+
+.sold-archive {
+  border-top: 2px solid #d5d5d5;
+  padding-top: 28px;
+}
+
+.sold-archive > h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+}
+
+.sold-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f8e5e5;
+  color: #9b2c2c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .used-card {
