@@ -708,8 +708,17 @@ img {
   width: 100%;
   min-width: 760px;
   border-collapse: collapse;
+  table-layout: fixed;
   text-align: center;
   color: #333;
+}
+
+.maintenance-table thead th:first-child {
+  width: 28%;
+}
+
+.maintenance-table thead th:not(:first-child) {
+  width: 24%;
 }
 
 .maintenance-table th,
@@ -723,6 +732,7 @@ img {
   background: #f4f4f4;
   color: #333;
   line-height: 1.4;
+  text-align: center;
 }
 
 .maintenance-table thead th strong {
