@@ -1275,10 +1275,245 @@ img {
   text-decoration: underline;
 }
 
+.store-cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.store-cart-count {
+  min-width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e8e8e8;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.cart-add-button,
+.cart-checkout-button,
+.cart-primary-link,
+.cart-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 15px;
+  background: #333;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cart-add-button:hover,
+.cart-checkout-button:hover,
+.cart-primary-link:hover {
+  background: #555;
+  transform: translateY(-1px);
+}
+
+.used-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-add-button {
+  white-space: nowrap;
+}
+
+.parts-table th:last-child,
+.parts-table td:last-child {
+  min-width: 145px;
+}
+
+.cart-page {
+  max-width: 1100px;
+  width: min(1100px, calc(100% - 32px));
+  min-height: 65vh;
+  margin: 40px auto 64px;
+}
+
+.cart-header {
+  margin-bottom: 28px;
+}
+
+.cart-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.cart-header p,
+.cart-note {
+  color: #555;
+  line-height: 1.65;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.cart-items-panel,
+.cart-summary,
+.cart-empty {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+.cart-items-panel h2,
+.cart-summary h2,
+.cart-empty h2 {
+  margin: 0 0 18px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid #e8e8e8;
+}
+
+.cart-item-details h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.cart-item-details p {
+  margin: 0;
+  color: #555;
+}
+
+.cart-item-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-quantity-button,
+.cart-remove-button {
+  min-height: 36px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cart-quantity-button {
+  min-width: 36px;
+  font-weight: 700;
+}
+
+.cart-remove-button {
+  border-color: transparent;
+  color: #8a2525;
+  text-decoration: underline;
+}
+
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #e8e8e8;
+  font-size: 1.1rem;
+}
+
+.cart-summary form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+.cart-summary form input,
+.cart-summary form textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.cart-summary form textarea {
+  resize: vertical;
+}
+
+.cart-checkout-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.cart-continue-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: #333;
+  font-weight: 600;
+}
+
+.cart-empty {
+  max-width: 700px;
+}
+
+.cart-empty p {
+  margin-bottom: 22px;
+  color: #555;
+  line-height: 1.65;
+}
+
+.cart-secondary-link {
+  margin-left: 8px;
+  border: 1px solid #333;
+  background: #fff;
+  color: #333;
+}
+
+.cart-secondary-link:hover {
+  background: #eee;
+}
+
 /* ============ RESPONSIVE DESIGN ============ */
 
 /* Tablet and small screens (768px and below) */
 @media (max-width: 768px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .cart-item-controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .cart-item-total {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   .product-section {
     width: calc(100% - 20px);
   }

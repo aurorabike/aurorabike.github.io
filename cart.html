@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - Aurora Bike Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-i18n.js" defer></script>
+  <script src="store.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo-link">
+      <img src="img/logo.jpg" alt="logo" class="logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="used-bikes.html">Used Bikes</a></li>
+      <li><a href="parts.html">Parts</a></li>
+      <li><a href="blog/blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="cart-page" data-cart-page>
+    <header class="cart-header">
+      <span class="eyebrow" data-cart-copy="checkout">Checkout</span>
+      <h1 data-cart-copy="cartTitle">Your cart</h1>
+      <p data-cart-copy="cartIntro">Review your bicycles and parts before contacting us to arrange payment.</p>
+    </header>
+
+    <section class="cart-empty" id="cart-empty" hidden>
+      <h2 data-cart-copy="emptyTitle">Your cart is empty</h2>
+      <p data-cart-copy="emptyMessage">Browse our used bikes and parts, then add items to your cart.</p>
+      <a class="cart-primary-link" href="used-bikes.html" data-cart-copy="browseBikes">Browse bikes</a>
+      <a class="cart-secondary-link" href="parts.html" data-cart-copy="browseParts">Browse parts</a>
+    </section>
+
+    <div class="cart-layout" id="cart-content" hidden>
+      <section class="cart-items-panel" aria-live="polite">
+        <h2 data-cart-copy="itemsTitle">Items</h2>
+        <div id="cart-items"></div>
+      </section>
+
+      <aside class="cart-summary">
+        <h2 data-cart-copy="summaryTitle">Order summary</h2>
+        <div class="cart-total-row">
+          <span data-cart-copy="subtotal">Subtotal</span>
+          <strong id="cart-subtotal">€0.00</strong>
+        </div>
+        <p class="cart-note" data-cart-copy="paymentNote">No payment is taken on this website. We will confirm availability, delivery or pickup, and payment method with you on WhatsApp.</p>
+        <form id="checkout-form">
+          <label for="customer-name" data-cart-copy="nameLabel">Name (optional)</label>
+          <input id="customer-name" name="name" autocomplete="name">
+          <label for="customer-contact" data-cart-copy="contactLabel">Email or phone (optional)</label>
+          <input id="customer-contact" name="contact" autocomplete="email">
+          <label for="order-note" data-cart-copy="noteLabel">Delivery or order note (optional)</label>
+          <textarea id="order-note" name="note" rows="3"></textarea>
+          <button type="submit" class="cart-checkout-button" data-cart-copy="whatsappButton">Continue with WhatsApp</button>
+        </form>
+        <a class="cart-continue-link" href="parts.html" data-cart-copy="continueShopping">Continue shopping</a>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
