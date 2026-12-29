@@ -12,7 +12,6 @@
     en: {
       setup: "Live reviews are not connected yet. See the latest reviews on Google.",
       loading: "Loading recent Google reviews…",
-      heading: "Recent Google reviews",
       empty: "No recent positive review text is available from Google right now.",
       error: "Google reviews could not be loaded. Please try the Google link above.",
       count: (value) => `Based on ${value} Google reviews`,
@@ -22,7 +21,6 @@
     fi: {
       setup: "Arvostelusyötettä ei ole vielä yhdistetty. Katso uusimmat arvostelut Googlesta.",
       loading: "Ladataan uusimpia Google-arvosteluja…",
-      heading: "Uusimmat Google-arvostelut",
       empty: "Googlelta ei ole juuri nyt saatavilla uusia myönteisiä arvostelutekstejä.",
       error: "Google-arvosteluja ei voitu ladata. Kokeile yllä olevaa Google-linkkiä.",
       count: (value) => `Perustuu ${value} Google-arvosteluun`,
@@ -32,7 +30,6 @@
     zh: {
       setup: "动态评价尚未连接，请在 Google 查看最新评价。",
       loading: "正在加载最新 Google 评价…",
-      heading: "近期 Google 评价",
       empty: "Google 暂无近期正面评价内容。",
       error: "无法加载 Google 评价，请点击上方 Google 链接查看。",
       count: (value) => `基于 ${value} 条 Google 评价`,
@@ -141,10 +138,7 @@
       return;
     }
 
-    const heading = document.createElement("h3");
-    heading.className = "google-review-list-title";
-    heading.textContent = copy.heading;
-    list.append(heading, ...reviews.map(createReviewCard));
+    list.replaceChildren(...reviews.map(createReviewCard));
     setStatus("");
   }
 

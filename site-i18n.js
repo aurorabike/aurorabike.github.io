@@ -14,7 +14,6 @@
     "Read reviews on Google": ["Lue Google-arvostelut", "查看 Google 评价"],
     "Live reviews are not connected yet. See the latest reviews on Google.": ["Arvostelusyötettä ei ole vielä yhdistetty. Katso uusimmat arvostelut Googlesta.", "动态评价尚未连接，请在 Google 查看最新评价。"],
     "Loading recent Google reviews…": ["Ladataan uusimpia Google-arvosteluja…", "正在加载最新 Google 评价…"],
-    "Recent Google reviews": ["Uusimmat Google-arvostelut", "近期 Google 评价"],
     "No recent positive review text is available from Google right now.": ["Googlelta ei ole juuri nyt saatavilla uusia myönteisiä arvostelutekstejä.", "Google 暂无近期正面评价内容。"],
     "Google reviews could not be loaded. Please try the Google link above.": ["Google-arvosteluja ei voitu ladata. Kokeile yllä olevaa Google-linkkiä.", "无法加载 Google 评价，请点击上方 Google 链接查看。"],
     "Select language": ["Valitse kieli", "选择语言"],
