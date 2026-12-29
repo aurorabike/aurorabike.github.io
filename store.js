@@ -30,7 +30,10 @@
       orderIntro: "Hello, I would like to order:",
       orderTotal: "Estimated total",
       orderFooter: "Please confirm availability, delivery or pickup, and how I can pay. I understand this message is an order request, not a payment confirmation.",
-      quantity: "Qty"
+      quantity: "Qty",
+      customerName: "Name",
+      customerContact: "Contact",
+      orderNote: "Note"
     },
     fi: {
       cart: "Ostoskori",
@@ -55,12 +58,14 @@
       remove: "Poista",
       decrease: "Vähennä määrää",
       increase: "Lisää määrää",
-      unavailable: "Tuotetta ei enää löydy valikoimasta. Poista se ostoskorista.",
       storageError: "Ostoskoria ei voitu tallentaa selaimeen. Tarkista selaimen tallennusasetukset ja yritä uudelleen.",
       orderIntro: "Hei, haluaisin tilata:",
       orderTotal: "Arvioitu yhteensä",
       orderFooter: "Vahvistattehan saatavuuden, toimituksen tai noudon ja maksutavan. Ymmärrän, että tämä on tilauspyyntö eikä maksuvahvistus.",
-      quantity: "Määrä"
+      quantity: "Määrä",
+      customerName: "Nimi",
+      customerContact: "Yhteystieto",
+      orderNote: "Huomio"
     },
     zh: {
       cart: "购物车",
@@ -85,12 +90,14 @@
       remove: "移除",
       decrease: "减少数量",
       increase: "增加数量",
-      unavailable: "该商品已不在当前商品列表中，请从购物车移除。",
       storageError: "无法在此浏览器中保存购物车。请检查浏览器存储设置后重试。",
       orderIntro: "你好，我想订购以下商品：",
       orderTotal: "预估总价",
       orderFooter: "请确认库存、配送或自取方式以及付款方式。此消息仅为订单请求，不代表付款已完成。",
-      quantity: "数量"
+      quantity: "数量",
+      customerName: "姓名",
+      customerContact: "联系方式",
+      orderNote: "备注"
     }
   };
 
@@ -148,6 +155,7 @@
     const link = document.querySelector(".store-cart-link");
     if (!link) return;
     const count = readCart().reduce((total, item) => total + item.quantity, 0);
+    link.querySelector(".store-cart-label").textContent = text("cart");
     link.querySelector(".store-cart-count").textContent = String(count);
     link.setAttribute("aria-label", `${text("cart")}, ${count}`);
   }
@@ -172,6 +180,7 @@
     button.type = "button";
     button.className = "cart-add-button";
     button.textContent = text("addToCart");
+    button.dataset.productName = product.name;
     button.setAttribute("aria-label", `${text("addToCart")}: ${product.name}`);
     button.addEventListener("click", () => addProduct(product, button));
     return button;
@@ -219,6 +228,10 @@
 
   function renderCart() {
     updateCartLink();
+    document.querySelectorAll(".cart-add-button").forEach((button) => {
+      button.textContent = text("addToCart");
+      button.setAttribute("aria-label", `${text("addToCart")}: ${button.dataset.productName}`);
+    });
     const page = document.querySelector("[data-cart-page]");
     if (!page) return;
 
@@ -265,6 +278,7 @@
       increase.dataset.cartId = item.id;
       increase.textContent = "+";
       increase.setAttribute("aria-label", text("increase"));
+      increase.hidden = item.kind === "bike";
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "cart-remove-button";
@@ -314,9 +328,9 @@
     const name = String(formData.get("name") || "").trim();
     const contact = String(formData.get("contact") || "").trim();
     const note = String(formData.get("note") || "").trim();
-    if (name) lines.push(`Name: ${name}`);
-    if (contact) lines.push(`Contact: ${contact}`);
-    if (note) lines.push(`Note: ${note}`);
+    if (name) lines.push(`${text("customerName")}: ${name}`);
+    if (contact) lines.push(`${text("customerContact")}: ${contact}`);
+    if (note) lines.push(`${text("orderNote")}: ${note}`);
     lines.push("", text("orderFooter"));
 
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -334,6 +348,7 @@
     link.className = "store-cart-link";
     link.href = `${prefix}cart.html`;
     const label = document.createElement("span");
+    label.className = "store-cart-label";
     label.textContent = text("cart");
     const count = document.createElement("span");
     count.className = "store-cart-count";

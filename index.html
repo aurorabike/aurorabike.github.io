@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="styles.css">
   <script src="site-i18n.js" defer></script>
   <script src="store.js" defer></script>
+  <script src="google-reviews-config.js" defer></script>
+  <script src="google-reviews.js" defer></script>
 </head>
 <body>
 
@@ -54,6 +56,22 @@
   <p class="description">
     My service process is straightforward and transparent: inspection → cost estimate → repair → update → completion and test ride → final price and invoice → customer test ride → 5‑star review on Google.
   </p>
+</section>
+
+<section class="google-reviews" aria-labelledby="google-reviews-title" data-google-reviews>
+  <div class="google-reviews-card">
+    <span class="eyebrow">Google Reviews</span>
+    <h2 id="google-reviews-title">5.0 out of 5 on Google</h2>
+    <div class="google-rating">
+      <span class="google-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+      <strong id="google-review-score">5.0</strong>
+      <span><span id="google-review-count">Based on 58 Google reviews</span></span>
+    </div>
+    <p>Thank you to our customers for sharing their experiences and supporting Aurora Bike Studio.</p>
+    <a class="google-reviews-link" href="https://maps.app.goo.gl/uHegeWTVnf5p1B6e8" target="_blank" rel="noopener noreferrer">Read reviews on Google</a>
+    <p class="google-reviews-status" id="google-reviews-status" role="status"></p>
+    <div class="google-review-list" id="google-review-list" aria-live="polite"></div>
+  </div>
 </section>
 
 </body>

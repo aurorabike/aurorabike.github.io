@@ -93,6 +93,124 @@ img {
   cursor: pointer;
 }
 
+.google-reviews {
+  max-width: 1000px;
+  width: min(1000px, calc(100% - 32px));
+  margin: 0 auto 54px;
+}
+
+.google-reviews-card {
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid #e8e8e8;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.google-reviews-card .eyebrow {
+  margin-bottom: 6px;
+}
+
+.google-reviews-card h2 {
+  margin: 4px 0 16px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.google-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.google-stars {
+  color: #e6a700;
+  font-size: 1.65rem;
+  letter-spacing: 0.08em;
+}
+
+.google-rating strong {
+  font-size: 1.35rem;
+}
+
+.google-rating > span:last-child {
+  color: #666;
+}
+
+.google-reviews-card p {
+  margin: 16px auto;
+  color: #555;
+  line-height: 1.65;
+}
+
+.google-reviews-status {
+  margin-bottom: 0 !important;
+  font-size: 0.9rem;
+}
+
+.google-review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.google-review-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.google-review-card blockquote {
+  margin: 12px 0;
+  color: #444;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.google-review-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.google-review-card footer a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.google-review-list-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.google-reviews-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: #333;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.google-reviews-link:hover {
+  background: #555;
+}
+
 /* Hero Section */
 .hero {
   text-align: center;
@@ -1364,6 +1482,11 @@ img {
   grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
   align-items: start;
   gap: 24px;
+}
+
+.cart-layout[hidden],
+.cart-empty[hidden] {
+  display: none;
 }
 
 .cart-items-panel,
