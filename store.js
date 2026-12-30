@@ -358,9 +358,6 @@
     links.append(item);
   }
 
-  addCartNavigation();
-  addPartsButtons();
-  addBikeButtons();
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-cart-action]");
     if (button) changeQuantity(button.dataset.cartId, button.dataset.cartAction);
